@@ -212,6 +212,14 @@ button { font: inherit; color: inherit; }
 .btn-outline:hover { color: var(--white); }
 
 /* Lifta phones */
+.soon-banner { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 20px; border-radius: 999px; background: var(--blue); color: var(--white); font-size: 15px; box-shadow: 0 18px 40px -20px rgba(30, 25, 255, .7); isolation: isolate; }
+.soon-banner::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.22) 50%, transparent 70%); transform: translateX(-100%); animation: shine 3.6s var(--ease) infinite; }
+@keyframes shine { 60%, 100% { transform: translateX(100%); } }
+.soon-dot { width: 10px; height: 10px; border-radius: 50%; background: #7CFFB2; box-shadow: 0 0 0 0 rgba(124,255,178,.7); animation: pulse 1.8s ease-out infinite; flex: none; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(124,255,178,0); } 100% { box-shadow: 0 0 0 0 rgba(124,255,178,0); } }
+.soon-text b { font-weight: 900; font-stretch: 112%; text-transform: uppercase; letter-spacing: .02em; margin-right: 2px; }
+.soon-meta { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.soon-meta svg { width: 15px; height: 15px; fill: currentColor; }
 .phones { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px 4px 30px; margin: -12px -4px -10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; outline-offset: 6px; }
 .phones::-webkit-scrollbar { display: none; }
 .phone { flex: 0 0 calc((100% - 36px) / 3); min-width: 0; margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; }
@@ -354,6 +362,8 @@ button.social { background: transparent; font: inherit; font-weight: 600; font-s
   .stats div { padding: 12px 10px; }
   .stats span { font-size: 12px; }
   .phone { flex-basis: 64%; }
+  .soon-banner { border-radius: 18px; padding: 12px 16px; font-size: 14px; }
+  .soon-meta { margin-left: 22px; flex-basis: 100%; margin-top: -6px; }
   .project-copy { font-size: 16px; }
   .shot-tabs button { padding: 10px 14px; }
 }
