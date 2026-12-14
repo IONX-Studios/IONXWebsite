@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IonX Studios</title>
-  <meta name="description" content="IonX Studios is an independent studio building local-first AI tools and deep game tech, from voice assistants to engine-level mods.">
+  <meta name="description" content="IonX Studios is a two-person studio in Boston building an AI operating system (HalOS), a voice assistant (SAINT), an iPhone gym app (Lifta) and engine-level game mods.">
   <meta name="theme-color" content="#1E19FF">
   <meta property="og:title" content="IonX Studios">
-  <meta property="og:description" content="Local-first AI tools and deep game tech.">
+  <meta property="og:description" content="An AI operating system, a voice assistant, an iPhone gym app and deep game tech.">
   <meta property="og:image" content="/assets/saint/home.png">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,7 +50,7 @@
             <span class="line"><span class="split">Ideas,</span></span>
             <span class="line"><span class="split">charged.</span></span>
           </h1>
-          <p class="lede reveal">We build local-first AI tools and deep game tech, from a voice assistant that runs entirely on your PC to engine-level rendering fixes in shipped games.</p>
+          <p class="lede reveal">We build at every layer of the stack: an operating system an AI can run for you, a voice assistant that lives on your PC, an iPhone app for the gym, and engine-level fixes in shipped games.</p>
           <div class="hero-actions reveal">
             <a href="#work" class="btn btn-light magnetic">See our work</a>
             <a href="#contact" class="btn btn-ghost magnetic">Get in touch</a>
@@ -65,10 +65,10 @@
     </section>
 
     <!-- MARQUEE -->
-    <div class="marquee" aria-label="What we do: Local AI, Game tech, Reverse engineering, Desktop apps, Tools">
+    <div class="marquee" aria-label="What we do: AI operating systems, Local AI, iPhone apps, Game tech, Reverse engineering">
       <div class="marquee-track" aria-hidden="true">
-        <span>Local AI</span><i>✦</i><span>Game tech</span><i>✦</i><span>Reverse engineering</span><i>✦</i><span>Desktop apps</span><i>✦</i><span>Tools</span><i>✦</i>
-        <span>Local AI</span><i>✦</i><span>Game tech</span><i>✦</i><span>Reverse engineering</span><i>✦</i><span>Desktop apps</span><i>✦</i><span>Tools</span><i>✦</i>
+        <span>AI operating systems</span><i>✦</i><span>Local AI</span><i>✦</i><span>iPhone apps</span><i>✦</i><span>Game tech</span><i>✦</i><span>Reverse engineering</span><i>✦</i>
+        <span>AI operating systems</span><i>✦</i><span>Local AI</span><i>✦</i><span>iPhone apps</span><i>✦</i><span>Game tech</span><i>✦</i><span>Reverse engineering</span><i>✦</i>
       </div>
     </div>
 
@@ -77,8 +77,78 @@
       <div class="wrap">
         <div class="section-head reveal">
           <h2 class="display">Selected work</h2>
-          <p class="section-note">Two projects, two very different layers of the stack.</p>
+          <p class="section-note">From the operating system down to a single shader constant, and up to the phone in your pocket.</p>
         </div>
+
+        <!-- HALOS -->
+        <article class="project project-feature" id="halos">
+          <div class="project-media reveal">
+            <div class="tilt" data-tilt>
+              <div class="shot-stack" data-shots>
+                <img src="/assets/halos/overview.png" alt="HalOS: SAINT's overview page with reminders, conversation, PC stats and now playing" class="is-active" width="1280" height="820" loading="lazy">
+                <img src="/assets/halos/agent.png" alt="HalOS: the Agent page, where SAINT hands bigger jobs to Claude Code" width="1280" height="820" loading="lazy">
+                <img src="/assets/halos/setup.png" alt="HalOS-Setup.exe welcome screen, installing HalOS next to Windows" class="contain" width="726" height="529" loading="lazy">
+                <img src="/assets/halos/avatar.png" alt="SAINT's 3D avatar sitting on top of a window" class="contain contain-avatar" width="345" height="540" loading="lazy">
+              </div>
+              <div class="tilt-glare" aria-hidden="true"></div>
+            </div>
+            <div class="shot-tabs" role="tablist" aria-label="HalOS screenshots">
+              <button role="tab" aria-selected="true" data-shot="0">Overview</button>
+              <button role="tab" aria-selected="false" data-shot="1">Agent</button>
+              <button role="tab" aria-selected="false" data-shot="2">Setup</button>
+              <button role="tab" aria-selected="false" data-shot="3">Avatar</button>
+            </div>
+          </div>
+          <div class="project-copy">
+            <p class="tag reveal"><img src="/assets/halos/icon.png" alt="" width="28" height="28"> Operating system · Local AI · 2.3 beta</p>
+            <p class="credit reveal">By <a href="#dev-uberdiz">Uberdiz</a></p>
+            <h3 class="project-title reveal">HalOS</h3>
+            <p class="reveal">The AI operating system. A Linux desktop (Arch + KDE Plasma 6) with SAINT built in: say “Hey SAINT” and it changes settings, manages files and windows, installs apps, and hands bigger jobs to Claude Code, always with your approval.</p>
+            <ul class="feature-list">
+              <li class="reveal"><strong>45 OS actions, your rules.</strong> Ask every time, ask when risky, or trusted. Deleting always asks. Every action is logged and can be undone.</li>
+              <li class="reveal"><strong>Installs like an app.</strong> A 66 KB HalOS-Setup.exe checks your PC, downloads HalOS and puts it next to Windows. No USB stick.</li>
+              <li class="reveal"><strong>SAINT has a body.</strong> A 3D companion that sits on your windows, dances to your music and steps aside for games.</li>
+              <li class="reveal"><strong>Brings everything over.</strong> Files, browsers, apps matched to Linux equivalents, Wi-Fi, local AI models and iPhone photos.</li>
+            </ul>
+            <div class="stats reveal">
+              <div><b>2,700+</b><span>tests passing</span></div>
+              <div><b>302</b><span>Windows apps matched</span></div>
+              <div><b>45</b><span>undoable actions</span></div>
+            </div>
+            <div class="project-actions reveal">
+              <a class="btn btn-blue magnetic" href="https://github.com/uberdiz/Halo/releases" target="_blank" rel="noopener">Download the beta ↗</a>
+              <a class="btn btn-outline magnetic" href="https://github.com/uberdiz/Halo" target="_blank" rel="noopener">Source</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- LIFTA -->
+        <article class="project project-flip" id="lifta">
+          <div class="project-media reveal">
+            <div class="phones" data-phones tabindex="0" aria-label="Lifta screens, scroll sideways for more">
+              <figure class="phone"><img src="/assets/lifta/body.webp" alt="Lifta body map showing which muscles were trained this week" width="520" height="1048" loading="lazy"><figcaption>Body map</figcaption></figure>
+              <figure class="phone"><img src="/assets/lifta/workout.webp" alt="Lifta workout with exercises, supersets and the muscles each one works" width="520" height="1048" loading="lazy"><figcaption>Workout</figcaption></figure>
+              <figure class="phone"><img src="/assets/lifta/logging.webp" alt="Lifta logging sets by voice, with plate math" width="520" height="1048" loading="lazy"><figcaption>Voice logging</figcaption></figure>
+              <figure class="phone"><img src="/assets/lifta/exercise.webp" alt="Lifta exercise page with a demo and the muscles it works" width="520" height="1048" loading="lazy"><figcaption>Exercises</figcaption></figure>
+              <figure class="phone"><img src="/assets/lifta/log.webp" alt="Lifta log with training age and a soreness check" width="520" height="1048" loading="lazy"><figcaption>Log</figcaption></figure>
+              <figure class="phone"><img src="/assets/lifta/posing.webp" alt="Lifta posing coach calling out live cues" width="520" height="1048" loading="lazy"><figcaption>Posing coach</figcaption></figure>
+            </div>
+            <div class="phones-nav" aria-hidden="true"><span data-phones-dots></span></div>
+          </div>
+          <div class="project-copy">
+            <p class="tag reveal"><img src="/assets/lifta/icon.png" alt="" width="28" height="28"> iPhone app · SwiftUI · In development</p>
+            <p class="credit reveal">By <a href="#dev-uberdiz">Uberdiz</a></p>
+            <h3 class="project-title reveal">Lifta</h3>
+            <p class="reveal">A gym tracker for iPhone that watches, listens and coaches. Log sets by voice, let the camera count your reps, and see every muscle you've trained light up on a full-body map.</p>
+            <ul class="feature-list">
+              <li class="reveal"><strong>Hands-free logging.</strong> Say “set done” or “8 at 185” and it's logged, with undo. The camera can count reps for you.</li>
+              <li class="reveal"><strong>Muscle map and ranks.</strong> Front and back, by volume, recovery or soreness, with ranks per muscle group from Iron to Titan.</li>
+              <li class="reveal"><strong>Progress photos that sort themselves.</strong> Imports gym photos, groups them by pose, and lines up old and new side by side.</li>
+              <li class="reveal"><strong>A posing coach.</strong> Calls out live cues and saves each pose once you hold it right.</li>
+            </ul>
+            <p class="small reveal">SwiftUI and SwiftData, Apple Health sync, an Apple Watch companion, and every build tested in the cloud.</p>
+          </div>
+        </article>
 
         <!-- SAINT -->
         <article class="project" id="saint">
@@ -103,7 +173,7 @@
             <p class="tag reveal"><img src="/assets/saint/SAINT.png" alt="" width="28" height="28"> Desktop app · Local AI · v0.4.0</p>
             <p class="credit reveal">Led by <a href="#dev-uberdiz">Uberdiz</a>, built together with <a href="#dev-arysr">Arysr</a></p>
             <h3 class="project-title reveal">SAINT</h3>
-            <p class="reveal">A voice-first AI assistant for Windows. Say “Hey SAINT” and it listens, does the real thing, and answers out loud. The language model, wake word, speech recognition and voice all run on your own PC.</p>
+            <p class="reveal">A voice-first AI assistant for Windows, and the voice of HalOS. Say “Hey SAINT” and it listens, does the real thing, and answers out loud. The language model, wake word, speech recognition and voice all run on your own PC.</p>
             <ul class="feature-list">
               <li class="reveal"><strong>Does whole tasks.</strong> Plans multi-step requests, checks each step really happened, and tries another way when one fails.</li>
               <li class="reveal"><strong>Asks before it acts.</strong> Safe, Confirm and Autonomous modes, with anything that sends, deletes or closes waiting for your yes.</li>
@@ -238,15 +308,15 @@
           </article>
           <article class="dev reveal" id="dev-uberdiz">
             <div class="dev-photo tilt" data-tilt>
-              <img src="/assets/team/uberdiz.jpg" alt="Uberdiz, co-founder of IonX Studios" width="800" height="1000" loading="lazy">
+              <img src="/assets/team/uberdiz.jpg" alt="Uberdiz, co-founder of IonX Studios" width="900" height="1125" loading="lazy">
               <div class="tilt-glare" aria-hidden="true"></div>
             </div>
             <div class="dev-copy">
               <p class="dev-role">Co-Founder · Boston, MA</p>
               <h3 class="dev-name">Uberdiz</h3>
-              <p>I'm a programmer and game developer at IonX, specializing in Roblox Studio, gameplay systems, AI integration, and scripting. With four years of Unity development experience and strong proficiency in Python and Lua, I build efficient, scalable systems tailored to each project's requirements.</p>
+              <p>I build HalOS, SAINT and Lifta: an AI operating system, the voice assistant that runs it, and an iPhone app for the gym. I'm also a programmer and game developer at IonX, specializing in Roblox Studio, gameplay systems, AI integration, and scripting. With four years of Unity development experience and strong proficiency in Python and Lua, I build efficient, scalable systems tailored to each project's requirements.</p>
               <p>I focus on clean code, reliable performance, and translating creative ideas into polished, functional experiences that meet client goals.</p>
-              <ul class="dev-skills" aria-label="Focus areas"><li>Roblox Studio</li><li>Unity</li><li>Python</li><li>Lua</li><li>Gameplay systems</li><li>AI integration</li></ul>
+              <ul class="dev-skills" aria-label="Focus areas"><li>HalOS</li><li>SAINT</li><li>Lifta</li><li>Roblox Studio</li><li>Unity</li><li>Python</li><li>Lua</li><li>Gameplay systems</li><li>AI integration</li></ul>
               <!-- Social links for Uberdiz: replace each href="#" with the real link and remove is-pending -->
               <nav class="socials" aria-label="Uberdiz elsewhere">
                 <a class="social" href="https://github.com/uberdiz" target="_blank" rel="noopener" aria-label="Uberdiz on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a>
@@ -315,7 +385,9 @@
             <fieldset class="chips">
               <legend>What's it about?</legend>
               <label><input type="radio" name="topic" value="A new project" checked><span>A new project</span></label>
+              <label><input type="radio" name="topic" value="HalOS"><span>HalOS</span></label>
               <label><input type="radio" name="topic" value="SAINT"><span>SAINT</span></label>
+              <label><input type="radio" name="topic" value="Lifta"><span>Lifta</span></label>
               <label><input type="radio" name="topic" value="Split-screen mod"><span>Split-screen mod</span></label>
               <label><input type="radio" name="topic" value="Just saying hi"><span>Just saying hi</span></label>
             </fieldset>

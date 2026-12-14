@@ -85,7 +85,7 @@
       links.forEach((a) => a.classList.toggle('is-current', a.getAttribute('href') === `#${e.target.id}`));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['work', 'studio', 'contact'].forEach((id) => $(`#${id}`) && sio.observe($(`#${id}`)));
+  ['work', 'studio', 'team', 'contact'].forEach((id) => $(`#${id}`) && sio.observe($(`#${id}`)));
 
   // ---------- Mobile menu ----------
   const menuBtn = $('[data-menu-btn]');
@@ -155,29 +155,63 @@
     });
   });
 
-  // ---------- SAINT screenshot tabs (auto-advance until the user picks one) ----------
-  const shots = $$('[data-shots] img');
-  const tabs = $$('[data-shot]');
-  let shotIdx = 0, shotTimer;
-  const showShot = (i) => {
-    shotIdx = i;
-    shots.forEach((img, j) => img.classList.toggle('is-active', j === i));
-    tabs.forEach((t, j) => t.setAttribute('aria-selected', String(j === i)));
-  };
-  tabs.forEach((t, i) => t.addEventListener('click', () => { clearInterval(shotTimer); showShot(i); }));
-  tabs.forEach((t, i) => t.addEventListener('keydown', (e) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    const n = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-    clearInterval(shotTimer); showShot(n); tabs[n].focus();
-  }));
-  if (!reduced && shots.length) {
-    const shotIo = new IntersectionObserver(([e]) => {
-      clearInterval(shotTimer);
-      if (e.isIntersecting) shotTimer = setInterval(() => showShot((shotIdx + 1) % shots.length), 3600);
-    }, { threshold: 0.4 });
-    shotIo.observe($('[data-shots]'));
-    tabs.forEach((t) => t.addEventListener('click', () => shotIo.disconnect(), { once: true }));
-  }
+  // ---------- Screenshot tabs per project (auto-advance until the user picks one) ----------
+  $$('[data-shots]').forEach((stack) => {
+    const media = stack.closest('.project-media');
+    const shots = $$('img', stack);
+    const tabs = $$('[data-shot]', media);
+    let shotIdx = 0, shotTimer;
+    const showShot = (i) => {
+      shotIdx = i;
+      shots.forEach((img, j) => img.classList.toggle('is-active', j === i));
+      tabs.forEach((t, j) => t.setAttribute('aria-selected', String(j === i)));
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => { clearInterval(shotTimer); showShot(i); }));
+    tabs.forEach((t, i) => t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const n = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      clearInterval(shotTimer); showShot(n); tabs[n].focus();
+    }));
+    if (!reduced && shots.length > 1) {
+      const shotIo = new IntersectionObserver(([e]) => {
+        clearInterval(shotTimer);
+        if (e.isIntersecting) shotTimer = setInterval(() => showShot((shotIdx + 1) % shots.length), 3600);
+      }, { threshold: 0.4 });
+      shotIo.observe(stack);
+      tabs.forEach((t) => t.addEventListener('click', () => shotIo.disconnect(), { once: true }));
+    }
+  });
+
+  // ---------- Lifta phone carousel: dots follow the scroll, drag to scroll with a mouse ----------
+  $$('[data-phones]').forEach((row) => {
+    const phones = $$('.phone', row);
+    const dotsWrap = $('[data-phones-dots]', row.parentElement);
+    const dots = phones.map(() => dotsWrap.appendChild(document.createElement('i')));
+    const update = () => {
+      const max = row.scrollWidth - row.clientWidth;
+      const visible = Math.max(1, Math.round(row.clientWidth / (phones[0].offsetWidth + 18)));
+      const pages = Math.max(1, phones.length - visible + 1);
+      const idx = max > 0 ? Math.round((row.scrollLeft / max) * (pages - 1)) : 0;
+      dots.forEach((d, i) => { d.style.display = i < pages ? '' : 'none'; d.classList.toggle('on', i === idx); });
+      dotsWrap.parentElement.style.display = pages > 1 ? '' : 'none';
+    };
+    row.addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+    row.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      row.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * (phones[0].offsetWidth + 18), behavior: reduced ? 'auto' : 'smooth' });
+    });
+    if (finePointer) {
+      let down = false, startX = 0, startLeft = 0, moved = false;
+      row.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = false; startX = e.clientX; startLeft = row.scrollLeft; row.style.scrollSnapType = 'none'; });
+      addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - startX; if (Math.abs(dx) > 4) moved = true; row.scrollLeft = startLeft - dx; });
+      addEventListener('pointerup', () => { if (!down) return; down = false; row.style.scrollSnapType = ''; });
+      row.addEventListener('dragstart', (e) => e.preventDefault());
+      row.addEventListener('click', (e) => { if (moved) e.preventDefault(); }, true);
+    }
+  });
 
   // ---------- Split-screen clips (play only while visible) ----------
   const clip = $('[data-clip]');

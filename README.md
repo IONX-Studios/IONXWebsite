@@ -5,7 +5,7 @@ Static site (HTML, CSS and vanilla JS, no build step) for IonX Studios.
 - `index.html`: the page
 - `styles.css`: styles (brand blue `#1E19FF` and white)
 - `main.js`: interactions (custom cursor, magnetic buttons, ion-field hero, spinning pinwheel, scroll reveals, SAINT screenshot tabs, split-screen demo, contact form)
-- `assets/`: logo and SAINT screenshots
+- `assets/`: logo, SAINT, HalOS and Lifta screenshots, Arkham Knight footage, team photos
 
 ## Run locally
 
